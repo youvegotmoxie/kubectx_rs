@@ -1,4 +1,4 @@
-pub mod setup_kubeconfig {
+pub mod setup {
     use std::env;
     use std::path::{Path, PathBuf};
     extern crate yaml_serde;
@@ -72,9 +72,9 @@ pub mod setup_kubeconfig {
     }
 }
 
-pub mod mutate_contexts {
+pub mod mutate {
     extern crate yaml_serde;
-    use crate::cli::kubeconfig::setup_kubeconfig::backup_kubeconfig;
+    use crate::cli::kubeconfig::setup::backup_kubeconfig;
     use std::path::{Path, PathBuf};
     use yaml_serde::Value;
 
@@ -94,6 +94,7 @@ pub mod mutate_contexts {
         std::fs::copy(config_path, config_path.with_added_extension(&temp_ext))?;
         std::fs::write(config_path.with_added_extension(&temp_ext), data)?;
         std::fs::rename(config_path.with_added_extension(&temp_ext), config_path)?;
+
         Ok(())
     }
 

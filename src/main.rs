@@ -2,8 +2,8 @@ use clap::Parser;
 
 mod cli;
 use cli::args::Command;
-use cli::kubeconfig::mutate_contexts::*;
-use cli::kubeconfig::setup_kubeconfig::*;
+use cli::kubeconfig::mutate::*;
+use cli::kubeconfig::setup::*;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let cli = cli::args::Command::parse();
